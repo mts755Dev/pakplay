@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Facebook, Instagram, Twitter, Mail, Phone } from "lucide-react";
+import { Facebook, Instagram, Twitter } from "lucide-react";
 import ppLogo from "@/assets/pp logo.png";
 
 export const Footer = () => {
@@ -58,7 +58,7 @@ export const Footer = () => {
       {/* Bottom Section - Blue Background (Links & Info) */}
       <div className="bg-secondary text-secondary-foreground">
         <div className="container mx-auto px-4">
-          <div className="py-12 grid md:grid-cols-2 lg:grid-cols-4 gap-12">
+          <div className="py-12 grid md:grid-cols-2 lg:grid-cols-3 gap-12">
             {/* Players Column */}
             <div>
               <h2 className="font-bold mb-6 text-lg">For Players</h2>
@@ -121,25 +121,6 @@ export const Footer = () => {
                   <Link href="/terms" className="hover:text-secondary-foreground transition-colors">
                     Terms of Service
                   </Link>
-                </li>
-              </ul>
-            </div>
-
-            {/* Contact Us Column */}
-            <div>
-              <h2 className="font-bold mb-6 text-lg">Contact Us</h2>
-              <ul className="space-y-3 text-secondary-foreground/80">
-                <li className="flex items-center gap-2">
-                  <Mail className="w-4 h-4" />
-                  <a href="mailto:pakplay.co@gmail.com" className="hover:text-secondary-foreground transition-colors">
-                    pakplay.co@gmail.com
-                  </a>
-                </li>
-                <li className="flex items-center gap-2">
-                  <Phone className="w-4 h-4" />
-                  <a href="https://wa.me/923166742882" className="hover:text-secondary-foreground transition-colors">
-                    +92 316 6742882
-                  </a>
                 </li>
               </ul>
             </div>

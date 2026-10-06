@@ -4,7 +4,7 @@ import { DeleteAccountPageClient } from "@/components/pages/DeleteAccountPageCli
 export const metadata: Metadata = {
   title: "Account & Data Deletion | PakPlay",
   description:
-    "Request deletion of your PakPlay account and personal data. Steps, data removed, retention policy, and contact information.",
+    "Request deletion of your PakPlay account and personal data. Steps, data removed, and retention policy.",
   alternates: {
     canonical: "https://pakplay.co/delete-account",
   },

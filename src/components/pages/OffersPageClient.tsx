@@ -476,9 +476,6 @@ export default function OffersPageClient({ initialOffers = [], initialTotalCount
             <Link href="/about">
               <Button variant="ghost">About Us</Button>
             </Link>
-            <Link href="/contact">
-              <Button variant="ghost">Contact Us</Button>
-            </Link>
 
             {authReady && (
               <>
@@ -539,9 +536,6 @@ export default function OffersPageClient({ initialOffers = [], initialTotalCount
                 </Link>
                 <Link href="/about">
                   <Button variant="ghost" className="w-full justify-start">About Us</Button>
-                </Link>
-                <Link href="/contact">
-                  <Button variant="ghost" className="w-full justify-start">Contact Us</Button>
                 </Link>
 
                 {authReady && (

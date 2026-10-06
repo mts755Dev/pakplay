@@ -87,27 +87,6 @@ export function PricingPageContent() {
         </div>
       </section>
 
-      {/* FAQ Section */}
-      <section className="py-12 bg-muted/30">
-        <div className="container mx-auto px-4">
-          <div className="max-w-3xl mx-auto text-center">
-            <h2 className="text-3xl font-bold mb-4 text-foreground">
-              Questions About Pricing?
-            </h2>
-            <p className="text-lg text-muted-foreground mb-6">
-              Contact our sales team for more information
-            </p>
-            <div className="flex gap-4 justify-center">
-              <Link href="/contact">
-                <Button size="lg" className="bg-accent hover:bg-accent/90 text-accent-foreground">
-                  Contact Sales
-                </Button>
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       <Footer />
     </div>
   );

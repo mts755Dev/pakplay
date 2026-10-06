@@ -207,18 +207,6 @@ export function TermsOfServicePageClient() {
               any revisions become effective, you agree to be bound by the revised terms.
             </p>
           </section>
-
-          <section>
-            <h2 className="text-xl sm:text-2xl font-bold mb-3 sm:mb-4">15. Contact Us</h2>
-            <p className="text-sm sm:text-base text-foreground/80 leading-relaxed mb-4">
-              If you have any questions about these Terms of Service, please contact us:
-            </p>
-            <ul className="list-none space-y-2 text-sm sm:text-base text-foreground/80">
-              <li className="break-words">Email: <a href="mailto:pakplay.co@gmail.com" className="text-primary hover:underline">pakplay.co@gmail.com</a></li>
-              <li>Phone: <a href="https://wa.me/923166742882" className="text-primary hover:underline">+92 316 6742882</a></li>
-              <li>Website: <Link href="/contact" className="text-primary hover:underline">Contact Form</Link></li>
-            </ul>
-          </section>
         </div>
       </div>
 

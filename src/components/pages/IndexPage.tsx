@@ -62,9 +62,6 @@ export function IndexPage({ initialFeaturedVenues = [], initialStats, initialSpo
             <Link href="/about">
               <Button variant="ghost" size="sm">About</Button>
             </Link>
-            <Link href="/contact">
-              <Button variant="ghost" size="sm">Contact Us</Button>
-            </Link>
 
             {authReady && (
               <>
@@ -132,11 +129,6 @@ export function IndexPage({ initialFeaturedVenues = [], initialStats, initialSpo
                 <Link href="/about" onClick={() => setMobileMenuOpen(false)}>
                   <Button variant="ghost" className="w-full justify-start text-lg">
                     About Us
-                  </Button>
-                </Link>
-                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                  <Button variant="ghost" className="w-full justify-start text-lg">
-                    Contact Us
                   </Button>
                 </Link>
                 <div className="border-t pt-4 mt-4">

@@ -57,11 +57,6 @@ export function StaticPageNav({ activePage }: StaticPageNavProps) {
               About Us
             </Button>
           </Link>
-          <Link href="/contact">
-            <Button variant="ghost" className={isActive('contact') ? 'text-primary hover:text-primary' : ''}>
-              Contact Us
-            </Button>
-          </Link>
 
           {authReady && (
             <>
@@ -138,14 +133,6 @@ export function StaticPageNav({ activePage }: StaticPageNavProps) {
                   className={`w-full justify-start text-lg ${isActive('about') ? 'text-primary' : ''}`}
                 >
                   About Us
-                </Button>
-              </Link>
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                <Button 
-                  variant="ghost" 
-                  className={`w-full justify-start text-lg ${isActive('contact') ? 'text-primary' : ''}`}
-                >
-                  Contact Us
                 </Button>
               </Link>
               <div className="border-t pt-4 mt-4">

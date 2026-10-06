@@ -1,15 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Mail, Trash2, Shield, Clock } from "lucide-react";
+import { ArrowLeft, Trash2, Shield, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Footer } from "@/components/landing/Footer";
 import ppLogo from "@/assets/pp logo.png";
 import Image from "next/image";
-
-const DELETE_EMAIL = "pakplay.co@gmail.com";
-const DELETE_MAILTO = `mailto:${DELETE_EMAIL}?subject=${encodeURIComponent("Delete my PakPlay account")}`;
 
 export function DeleteAccountPageClient() {
   return (
@@ -43,52 +40,16 @@ export function DeleteAccountPageClient() {
         <div className="space-y-8">
           <section>
             <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2">
-              <Mail className="w-5 h-5 text-primary" />
+              <Trash2 className="w-5 h-5 text-primary" />
               How to request account deletion
             </h2>
             <Card className="p-6 border-primary/20 bg-primary/5">
-              <p className="text-sm sm:text-base text-foreground/80 mb-4">
-                To request deletion of your PakPlay account and associated personal data:
+              <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">
+                If you are a <strong>venue owner</strong> and are signed in, delete your account
+                from <strong>Owner Dashboard → Settings → Delete Account</strong>. This permanently
+                removes your account and associated data as described below.
               </p>
-              <ol className="list-decimal pl-5 space-y-3 text-sm sm:text-base text-foreground/80">
-                <li>
-                  Send an email to{" "}
-                  <a href={DELETE_MAILTO} className="text-primary font-medium hover:underline">
-                    {DELETE_EMAIL}
-                  </a>{" "}
-                  from the email address linked to your PakPlay account.
-                </li>
-                <li>
-                  Use the subject line: <strong>&quot;Delete my PakPlay account&quot;</strong>
-                </li>
-                <li>
-                  Include your <strong>full name</strong> and <strong>registered phone number</strong>{" "}
-                  so we can verify your identity.
-                </li>
-              </ol>
-              <div className="mt-6">
-                <Button asChild>
-                  <a href={DELETE_MAILTO}>
-                    <Mail className="w-4 h-4 mr-2" />
-                    Email deletion request
-                  </a>
-                </Button>
-              </div>
             </Card>
-          </section>
-
-          <section>
-            <h2 className="text-xl sm:text-2xl font-bold mb-4 flex items-center gap-2">
-              <Trash2 className="w-5 h-5 text-primary" />
-              In-app deletion (venue owners)
-            </h2>
-            <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">
-              If you are a <strong>venue owner</strong> and are signed in, you may also delete your
-              account from{" "}
-              <strong>Owner Dashboard → Settings → Delete Account</strong>. This permanently removes
-              your account and associated data as described below. You can still use the email
-              method above if you cannot access the app.
-            </p>
           </section>
 
           <section>
@@ -149,21 +110,6 @@ export function DeleteAccountPageClient() {
               a verified request and will confirm by email when deletion is complete. If we need
               additional information to verify your identity, we will contact you at the email
               address associated with your account.
-            </p>
-          </section>
-
-          <section>
-            <h2 className="text-xl sm:text-2xl font-bold mb-4">Questions</h2>
-            <p className="text-sm sm:text-base text-foreground/80 leading-relaxed">
-              For questions about account deletion or your personal data, contact us at{" "}
-              <a href={DELETE_MAILTO} className="text-primary hover:underline">
-                {DELETE_EMAIL}
-              </a>{" "}
-              or via our{" "}
-              <Link href="/contact" className="text-primary hover:underline">
-                contact form
-              </Link>
-              .
             </p>
           </section>
         </div>

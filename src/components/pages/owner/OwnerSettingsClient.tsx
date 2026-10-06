@@ -355,7 +355,7 @@ export function OwnerSettingsClient({ initialVenues, userId }: OwnerSettingsClie
                           and remove all your data from our servers, including all your venues and bookings.
                         </p>
                         <p className="text-sm">
-                          Prefer email? See{" "}
+                          See{" "}
                           <a
                             href="/delete-account"
                             target="_blank"
@@ -364,7 +364,7 @@ export function OwnerSettingsClient({ initialVenues, userId }: OwnerSettingsClie
                           >
                             Account &amp; Data Deletion
                           </a>{" "}
-                          for full instructions.
+                          for what data is removed and how long deletion takes.
                         </p>
                       </AlertDialogDescription>
                     </AlertDialogHeader>
