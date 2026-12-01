@@ -10,8 +10,12 @@ export const metadata: Metadata = {
 export const revalidate = 60;
 
 // Server component with SSR
-export default async function VenuesPage() {
-  const { venues, totalCount } = await fetchInitialVenues(12);
+export default async function VenuesPage({
+  searchParams,
+}: {
+  searchParams?: { sport?: string };
+}) {
+  const { venues, totalCount } = await fetchInitialVenues(12, searchParams?.sport);
 
   return (
     <VenuesPageClient 

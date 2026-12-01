@@ -50,6 +50,24 @@ const formatTime = (time: string | null) => {
 
 const VENUES_PER_PAGE = 12;
 
+const VENUE_SPORT_TYPES = [
+  'cricket',
+  'football',
+  'futsal',
+  'pickleball',
+  'badminton',
+  'padel',
+] as const;
+
+function getSportFromSearchParams(
+  params: ReturnType<typeof useSearchParams> | null
+): string {
+  const sport = params?.get('sport');
+  return sport && VENUE_SPORT_TYPES.includes(sport as (typeof VENUE_SPORT_TYPES)[number])
+    ? sport
+    : 'all';
+}
+
 // Debounce hook for search optimization
 function useDebounce<T>(value: T, delay: number): T {
   const [debouncedValue, setDebouncedValue] = useState<T>(value);
@@ -172,7 +190,7 @@ export default function VenuesPageClient({ initialVenues = [], initialTotalCount
   const [selectedCity, setSelectedCity] = useState("");
   const [selectedArea, setSelectedArea] = useState("");
   const [selectedSubArea, setSelectedSubArea] = useState("");
-  const [selectedSport, setSelectedSport] = useState("all");
+  const [selectedSport, setSelectedSport] = useState(() => getSportFromSearchParams(searchParams));
   const [priceSort, setPriceSort] = useState("none");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -189,11 +207,14 @@ export default function VenuesPageClient({ initialVenues = [], initialTotalCount
   useEffect(() => {
     const provinceParam = searchParams?.get('province');
     const cityParam = searchParams?.get('city');
+    const sportParam = getSportFromSearchParams(searchParams);
+
     if (provinceParam) setSelectedProvince(provinceParam);
     if (cityParam) setSelectedCity(cityParam);
-    
+    setSelectedSport(sportParam);
+
     setIsInitialized(true);
-  }, []);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!isInitialized) return;
@@ -203,7 +224,10 @@ export default function VenuesPageClient({ initialVenues = [], initialTotalCount
       isFirstMount.current = false;
       if (hasServerData) {
         // Only re-fetch if URL params set a filter that differs from the SSR data
-        const hasUrlFilters = selectedProvince !== "" || selectedCity !== "";
+        const hasUrlFilters =
+          selectedProvince !== "" ||
+          selectedCity !== "" ||
+          selectedSport !== "all";
         if (!hasUrlFilters) {
           return; // SSR data is fresh, no need to re-fetch
         }

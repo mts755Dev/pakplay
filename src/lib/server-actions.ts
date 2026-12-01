@@ -169,14 +169,34 @@ export async function fetchFeaturedVenues(limit: number = 9): Promise<VenueWithD
 /**
  * Fetch initial venues for browse page (cached 60s in-memory)
  */
-export async function fetchInitialVenues(limit: number = 12) {
-  return withCache(`initial-venues-${limit}`, 60, () => _fetchInitialVenuesImpl(limit));
+type VenueSportType = 'cricket' | 'football' | 'futsal' | 'pickleball' | 'badminton' | 'padel';
+
+const VENUE_SPORT_TYPES: VenueSportType[] = [
+  'cricket',
+  'football',
+  'futsal',
+  'pickleball',
+  'badminton',
+  'padel',
+];
+
+function parseVenueSportFilter(sport?: string): VenueSportType | undefined {
+  if (!sport) return undefined;
+  return VENUE_SPORT_TYPES.includes(sport as VenueSportType)
+    ? (sport as VenueSportType)
+    : undefined;
 }
 
-async function _fetchInitialVenuesImpl(limit: number) {
+export async function fetchInitialVenues(limit: number = 12, sport?: string) {
+  const sportFilter = parseVenueSportFilter(sport);
+  const cacheKey = `initial-venues-${limit}-${sportFilter ?? 'all'}`;
+  return withCache(cacheKey, 60, () => _fetchInitialVenuesImpl(limit, sportFilter));
+}
+
+async function _fetchInitialVenuesImpl(limit: number, sportFilter?: VenueSportType) {
   try {
     // Single query with embedded relations — 1 HTTP round-trip instead of 4
-    const { data: venues, error, count } = await supabaseServer
+    let query = supabaseServer
       .from('venues')
       .select(`
         id, name, slug, subdomain, address, city, province, area, sub_area,
@@ -188,7 +208,13 @@ async function _fetchInitialVenuesImpl(limit: number) {
         venue_reviews(venue_id, rating),
         special_offers(id, venue_id, offer_name, description, original_price, offer_price, discount_percentage, valid_from, valid_until, is_active, created_at, updated_at)
       `, { count: 'exact' })
-      .eq('status', 'approved')
+      .eq('status', 'approved');
+
+    if (sportFilter) {
+      query = query.eq('sport_type', sportFilter);
+    }
+
+    const { data: venues, error, count } = await query
       .order('created_at', { ascending: false })
       .range(0, limit - 1);
 
